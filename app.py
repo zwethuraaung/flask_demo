@@ -1,10 +1,11 @@
-from flask import Flask
+from app import db, create_app
 
-app = Flask(__name__)
+app = create_app()
 
-@app.route('/', methods=['GET'])
-def index():
-    return {"status": "API is running"}
+if __name__ == "__main__":
+    with app.app_context():
+        db.create_all()
+        print("Database tables created successfully.")
 
-if __name__ == '__main__':
     app.run(debug=True)
+
